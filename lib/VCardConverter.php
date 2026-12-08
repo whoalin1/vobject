@@ -324,7 +324,7 @@ class VCardConverter
         }
 
         $mediaTypeParts = explode(';', substr((string) $value, 5, $commaPosition - 5));
-        $mimeType = $mediaTypeParts[0];
+        $mimeType = strtolower($mediaTypeParts[0]);
         $data = substr((string) $value, $commaPosition + 1);
         $isBase64 = count($mediaTypeParts) > 1 && 'base64' === strtolower(end($mediaTypeParts));
 

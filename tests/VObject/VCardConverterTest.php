@@ -237,6 +237,7 @@ OUT;
         PHOTO:data:;base64,Zm9v
         PHOTO:data:image/png;base64,Zm9v%3D
         PHOTO:DATA:image/png;base64,Zm9v
+        PHOTO:data:Image/PNG;base64,Zm9v
         END:VCARD
 
         IN_WRAP;
@@ -249,6 +250,7 @@ PHOTO;ENCODING=b;TYPE=PNG:Zm9v
 PHOTO;ENCODING=b;TYPE=PNG:YSBi
 PHOTO;ENCODING=b:Zm9v
 PHOTO;VALUE=URI:data:image/png;base64\\,Zm9v%3D
+PHOTO;ENCODING=b;TYPE=PNG:Zm9v
 PHOTO;ENCODING=b;TYPE=PNG:Zm9v
 END:VCARD
 
