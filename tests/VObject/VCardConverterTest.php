@@ -236,6 +236,7 @@ OUT;
         PHOTO:data:image/png,a%20b
         PHOTO:data:;base64,Zm9v
         PHOTO:data:image/png;base64,Zm9v%3D
+        PHOTO:data:image/png;base64,Zg%3D%3D
         PHOTO:DATA:image/png;base64,Zm9v
         PHOTO:data:Image/PNG;base64,Zm9v
         END:VCARD
@@ -250,6 +251,7 @@ PHOTO;ENCODING=b;TYPE=PNG:Zm9v
 PHOTO;ENCODING=b;TYPE=PNG:YSBi
 PHOTO;ENCODING=b:Zm9v
 PHOTO;VALUE=URI:data:image/png;base64\\,Zm9v%3D
+PHOTO;ENCODING=b;TYPE=PNG:Zg==
 PHOTO;ENCODING=b;TYPE=PNG:Zm9v
 PHOTO;ENCODING=b;TYPE=PNG:Zm9v
 END:VCARD

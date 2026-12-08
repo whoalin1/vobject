@@ -328,13 +328,12 @@ class VCardConverter
         $data = substr((string) $value, $commaPosition + 1);
         $isBase64 = count($mediaTypeParts) > 1 && 'base64' === strtolower(end($mediaTypeParts));
 
+        $binaryValue = rawurldecode($data);
         if ($isBase64) {
-            $binaryValue = base64_decode($data, true);
+            $binaryValue = base64_decode($binaryValue, true);
             if (false === $binaryValue) {
                 return $newProperty;
             }
-        } else {
-            $binaryValue = rawurldecode($data);
         }
 
         /** @var Binary $newProperty */
