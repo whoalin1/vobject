@@ -642,4 +642,34 @@ VCF;
         self::assertStringContainsString('PHOTO;ENCODING=b;TYPE=JPEG:Zm9v', $serialized);
     }
 
+    public function testUnlistedAndExplicitImageTypesAreConverted(): void
+    {
+        $input = <<<VCF
+BEGIN:VCARD
+VERSION:3.0
+FN:John Doe
+PHOTO;ENCODING=b;TYPE=X-CUSTOM:Zm9v
+PHOTO;ENCODING=b;TYPE=image/AVIF:Zm9v
+PHOTO;ENCODING=b;TYPE=SVG+XML:Zm9v
+END:VCARD
+VCF;
+
+        /** @var VCard $vcard */
+        $vcard = Reader::read($input);
+        $vcard = $vcard->convert(Document::VCARD40);
+        $serialized = $vcard->serialize();
+
+        self::assertStringContainsString('PHOTO;VALUE=URI:data:image/x-custom;base64\\,Zm9v', $serialized);
+        self::assertStringContainsString('PHOTO;VALUE=URI:data:image/avif;base64\\,Zm9v', $serialized);
+        self::assertStringContainsString('PHOTO;VALUE=URI:data:image/svg+xml;base64\\,Zm9v', $serialized);
+
+        /** @var VCard $vcard */
+        $vcard = Reader::read($serialized);
+        $vcard = $vcard->convert(Document::VCARD30);
+        $serialized = $vcard->serialize();
+
+        self::assertStringContainsString('PHOTO;ENCODING=b;TYPE=X-CUSTOM:Zm9v', $serialized);
+        self::assertStringContainsString('PHOTO;ENCODING=b;TYPE=AVIF:Zm9v', $serialized);
+        self::assertStringContainsString('PHOTO;ENCODING=b;TYPE="SVG+XML":Zm9v', $serialized);
+    }
 }
